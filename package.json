@@ -1,0 +1,30 @@
+{
+  "name": "btp-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backend do BTP com Fastify e TypeScript.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/server.ts",
+    "dev:local": "node --env-file-if-exists=.env.local scripts/local-dev.mjs",
+    "supabase:start": "node scripts/local-dev.mjs start",
+    "supabase:stop": "node scripts/local-dev.mjs stop",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "test:watch": "node --test --watch test/*.test.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "fastify": "^5.12.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "supabase": "^3.8.0",
+    "typescript": "^7.0.2"
+  }
+}
